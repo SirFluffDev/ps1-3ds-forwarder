@@ -1,60 +1,20 @@
-# BreadBox Portable
+<img src="https://files.catbox.moe/3zv3ts.png">
 
-A native Windows CMD CIA builder for BreadBox. It uses the included Makerom and BannerTool executables and the included prebuilt BreadBox ELF. WSL, Docker, Python and devkitPro are not required.
+## What is this?
+If you've ever tried to inject PlayStation games on your 3DS, you may know the struggle, Sakitoshi's injector and NSUI are great tools made by awesome people but some games just refuse to run due to outdated cores, while others lag or chop like a badly cut video or audio during gameplay. Here enters our hero! I've found this shiny new tool from 2023 that brings you newer smoother cores and way better compatibility!
 
-## Usage
+**So long story short, it's a Windows version of SirFluffDev's tool so you don't have to get the Windows versions of the tool yourself.**
 
-1. Extract the complete ZIP archive.
-2. Run `Start.bat`.
-3. Select `Build a game CIA`.
-4. Enter the short title name, full title name, publisher and a unique four-character ID.
-5. Select the main PlayStation game file.
-6. Select the icon PNG, banner PNG and WAV sound.
-7. The builder stages the game inside BreadBox's ROMFS, generates the SMDH icon and banner, packages the CIA and checks the CIA structure.
-8. The output is saved in `output`.
+[![Tutorial video](https://img.youtube.com/vi/sAQcbDe_Aco/0.jpg)](https://www.youtube.com/watch?v=sAQcbDe_Aco)
 
-## Supported PlayStation formats
+## Thanks to
+- [Luke Willis](https://github.com/SirFluffDev) for creating this injection tool.
+- [Sakitoshi](https://github.com/Sakitoshi) for creating the custom cores.
+- [Gin](https://github.com/GinXSol7x3) for making the PBP version and fix the .elf and the menu.
+- [Leap](https://github.com/leapbtw) for fixing an error with create.sh.
+- [CrystalTikal](https://gbatemp.net/members/crystaltikal.702551/) for creating a [tutorial](https://gbatemp.net/threads/release-ps1-forwarder-creator.550175/post-10490719) on how to use it on Windows.
 
-- `.m3u`
-- `.chd`
-- `.pbp`
-- `.cue`
-- `.iso`
-- `.img`
-- `.mdf`
-- `.bin`
-
-When an `.m3u` playlist is selected, every referenced disc is copied into the staged ROMFS. Referenced `.cue` files are processed too, and every track named by each CUE is copied. The playlist and CUE references are rewritten to match the staged filenames. This includes multi-disc playlists that reference multiple CHD files.
-
-The builder writes the selected game's relative path to `ps1/startup.txt`, which BreadBox reads at startup. The game is bundled under `romfs:/ps1/games/`.
-
-## Artwork and audio
-
-- Icon: PNG, final size 48 x 48 pixels.
-- Banner: PNG, final size 256 x 128 pixels.
-- Sound: WAV 2.9 seconds maximum.
-
-Images with different dimensions are center-cropped and resized. Original files are never modified. File dialogs open in the current user's `Downloads` folder by default.
-
-## Unique ID
-
-Enter exactly four alphanumeric characters. The ID is used to generate a 3DS UniqueId and ProductCode. Use a different ID for each CIA that you intend to install alongside another copy.
-
-## Packaging
-
-The builder rejects WAV files longer than 2.9 seconds and asks you to trim them before continuing.
-
-The package uses the included BreadBox ELF and `apps/breadbox/app.rsf`. The builder copies `assets/romfs` to a temporary staging directory, adds the selected game and startup manifest, and points the generated RSF to that staged ROMFS. It does not modify the original ROMFS or the selected game files.
-
-No external RetroArch core is injected. The builder packages the included BreadBox executable; it does not compile the source code.
-
-## Main files
-
-- `Start.bat`: launches the CMD interface.
-- `portable.ps1`: interface, file selection, validation and packaging.
-- `resources/makerom.exe`: CIA packager.
-- `resources/bannertool.exe`: SMDH and banner generator.
-- `resources/title.ans`: console title art.
-- `apps/breadbox/app.rsf`: BreadBox metadata and ROMFS configuration.
-- `assets/romfs`: BreadBox ROMFS source files.
-- `build/3ds/BreadBox.elf`: prebuilt executable.
+## Known bugs
+- **There's a little chance the game won't start at all**, this is most common in old 3DS users. If that's your case, you'll have to inject your game again.
+- **Don't panic if your game won't save the first time you open it.** From what I experienced, your save is still there somewhere. My recomendation is to open and re-open the game until it shows up.
+- **In the PBP version, a message will show saying that bottom_menu.png asset is not found.** This doesn't affect gameplay at all.
